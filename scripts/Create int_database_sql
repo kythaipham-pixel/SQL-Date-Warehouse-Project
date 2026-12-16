@@ -1,0 +1,38 @@
+/* 
+===========================================================
+Create Database and Schemas
+===========================================================
+Script Purpose:
+  This script create a new database named 'DataWarehouse' after checking if it already exists.
+  If the database exists, it is dropped and recreated. Additionally, the script sets up three schemas within the database: 'bronze', 'silver' and 'gold'.
+
+WARNING:
+  Running this script will drop the entire 'DataWarehouse' database if it exists.
+  All the data in the database will be permanently deleted. Proceed with caution and ensure you have proper backups before running this script.
+*/
+
+Use master;
+GO
+
+-- Drop and recreate the 'DataWarehouse' database
+IF EXISTS (SELECT 1 FROM sys.database WHERE NAME = 'DataWarehouse')
+Begin
+  ALTER DATABASE DataWarehouse SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+  DROP DATABASE DataWarehouse
+END;
+GO
+
+-- Create Database 'Datawarehouse'
+
+Create Database DataWarehouse -- Bước này để tạo DataWarehouse
+
+Use DataWarehouse -- Bước này để thay đổi connector
+
+-- Bước tiếp theo là tạo Schema, hiểu đơn giản là 1 folder để m sắp xếp mọi thứ ngăn nắp
+
+Create Schema bronze;
+Go -- Quan trọng phải có Gold khi chạy nhiều lệnh SQL cùng 1 lúc
+Create Schema silver;
+Go
+Create Schema gold;
+Go -- Muốn check schema ở đâu thì vào secruity --> Schemas
